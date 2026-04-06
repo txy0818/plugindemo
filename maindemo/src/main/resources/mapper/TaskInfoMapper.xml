@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.txy.maindemo.mapper.TaskInfoMapper">
+    <resultMap id="TaskInfoResultMap" type="com.txy.maindemo.domain.TaskInfo">
+        <id column="id" property="id"/>
+        <result column="task_id" property="taskId"/>
+        <result column="data" property="data"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true">
+        INSERT INTO task_info
+        (
+            task_id,
+            data
+        )
+        VALUES
+            (
+                #{taskInfo.taskId},
+                #{taskInfo.data}
+            )
+    </insert>
+    <select id="queryTaskInfoByTaskId" resultMap="TaskInfoResultMap">
+        select *
+        from task_info
+        where task_id = #{taskId}
+    </select>
+
+
+</mapper>
